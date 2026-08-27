@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRÉDIT PRO | Plateforme d'Inclusion & Scoring Financier</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Navigation Header -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="brand-block" onclick="navigateToPublicHome()" style="cursor: pointer;">
+                <div class="brand-logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="1" x2="12" y2="23"></line>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                </div>
+                <div class="brand-meta">
+                    <span class="brand-title">CRÉDIT PRO</span>
+                    <span class="brand-subtitle">INCLUSION & SCORING FINANCIER CI</span>
+                </div>
+            </div>
+
+            <!-- PUBLIC HEADER CONTROLS (When not logged in) -->
+            <div class="header-controls" id="headerPublicControls">
+                <button class="btn btn-sm btn-secondary" onclick="openModal('modalAdminAuth')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    Espace Administrateur
+                </button>
+                <button class="btn btn-sm btn-primary" onclick="openClientAuthModal('login')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    Connexion Client
+                </button>
+                <button class="btn btn-sm btn-primary" onclick="openClientAuthModal('signup')">
+                    Créer un Compte
+                </button>
+            </div>
+
+            <!-- CLIENT LOGGED IN HEADER CONTROLS -->
+            <div class="header-controls" id="headerClientControls" style="display: none;">
+                <div class="user-session-badge">
+                    <span class="user-session-name" id="sessionUserName">Jean-Marc Kouamé</span>
+                    <span class="profile-badge" id="sessionProfileBadge">Entrepreneur / Commerçant</span>
+                </div>
+                <button class="btn btn-sm btn-secondary" onclick="logout()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                    Déconnexion
+                </button>
+            </div>
+
+            <!-- ADMIN LOGGED IN HEADER CONTROLS -->
+            <div class="header-controls" id="headerAdminControls" style="display: none;">
+                <div class="user-session-badge">
+                    <span class="user-session-name">Administrateur Crédit Pro</span>
+                    <span class="profile-badge" style="background:#000000; color:#ffffff; border:1px solid #ffffff;">ACCÈS PRIVÉ AUDIT</span>
+                </div>
+                <button class="btn btn-sm btn-secondary" onclick="logout()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                    Quitter Admin
+                </button>
+            </div>
+        </div>
+
+        <!-- CLIENT PORTAL NAVIGATION TABS -->
+        <nav class="app-nav" id="clientNavBar" style="display: none;">
+            <div class="nav-container">
+                <button class="nav-item active" onclick="showClientTab('tab-client-dashboard')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    Mon Tableau de Bord
+                </button>
+                <button class="nav-item" onclick="showClientTab('tab-client-simulator')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="16" y1="14" x2="16" y2="18"></line><line x1="8" y1="10" x2="16" y2="10"></line></svg>
+                    Simulateur de Prêt
+                </button>
+                <button class="nav-item" onclick="showClientTab('tab-client-cashbook')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    Carnet de Caisse &amp; Budget
+                </button>
+                <button class="nav-item" onclick="showClientTab('tab-client-scoring')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    Mon Score de Crédit
+                </button>
+                <button class="nav-item" onclick="showClientTab('tab-client-education')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                    Éducation &amp; Quiz
+                </button>
+                <button class="nav-item highlight-tab" onclick="showClientTab('tab-client-submission')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    Soumission &amp; Fiche Banque
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content">
+        <!-- ========================================================================= -->
+        <!-- VIEW 1: PUBLIC HOME / LANDING PAGE (SIMULATOR FOCUS) -->
+        <!-- ========================================================================= -->
+        <section id="viewPublicLanding" class="view-section active">
+            <!-- Hero -->
+            <div class="hero-banner">
+                <div class="hero-text">
+                    <div class="hero-pill">INCLUSION FINANCIÈRE &bull; CÔTE D'IVOIRE &bull; ZONE UEMOA</div>
+                    <h1 class="hero-title">Simulez Votre Financement et Obtenez Votre Crédit</h1>
+                    <p class="hero-desc">
+                        La plateforme de référence pour préparer et réussir votre prêt bancaire ou microfinance en Côte d'Ivoire. 
+                        Testez gratuitement vos mensualités en FCFA, puis créez votre profil pour reconstituer vos revenus réels et booster votre score de crédit.
+                    </p>
+                </div>
+                <div class="hero-cta">
+                    <button class="btn btn-primary" onclick="openClientAuthModal('signup', 'entrepreneur')">
+                        Espace Entrepreneur / Commerçant
+                    </button>
+                    <button class="btn btn-secondary" onclick="openClientAuthModal('signup', 'salarie')">
+                        Espace Salarié / Fonctionnaire
+                    </button>
+                </div>
+            </div>
+
+            <!-- PUBLIC LOAN SIMULATOR -->
+            <div class="section-heading">
+                <h2 class="section-title">Simulateur de Prêt &amp; Microfinance en FCFA</h2>
+                <p class="section-subtitle">Ajustez le montant, la durée et l'institution pour visualiser instantanément vos mensualités et le coût réel du crédit.</p>
+            </div>
+
+            <div class="grid-two-columns">
+                <!-- Simulator Controls -->
+                <div class="card panel-card">
+                    <h3 class="card-title">Paramètres de la Simulation</h3>
+                    
+                    <div class="form-group">
+                        <div class="label-with-val">
+                            <label for="pubSimAmount">Montant souhaité (FCFA)</label>
+                            <span class="val-display" id="pubSimAmountDisplay">2 500 000 FCFA</span>
+                        </div>
+                        <input type="range" id="pubSimAmount" min="200000" max="30000000" step="100000" value="2500000" oninput="updatePublicSimulation()">
+                        <div class="range-limits">
+                            <span>200 000 FCFA</span>
+                            <span>30 000 000 FCFA</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="label-with-val">
+                            <label for="pubSimDuration">Durée de remboursement</label>
+                            <span class="val-display" id="pubSimDurationDisplay">18 mois</span>
+                        </div>
+                        <input type="range" id="pubSimDuration" min="3" max="60" step="1" value="18" oninput="updatePublicSimulation()">
+                        <div class="range-limits">
+                            <span>3 mois</span>
+                            <span>60 mois (5 ans)</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pubSimType">Type d'Institution &amp; Taux d'Intérêt</label>
+                        <select id="pubSimType" class="form-control" onchange="onPublicRateTypeChange()">
+                            <option value="microfinance_standard" selected>Microfinance Standard (Advans, Baobab, UNACOOPEC) - 18.0% / an</option>
+                            <option value="banque_commerciale">Banque Commerciale (SGCI, BICICI, NSIA, Ecobank) - 9.5% / an</option>
+                            <option value="micro_credit_express">Microcrédit Express Court Terme - 24.0% / an</option>
+                            <option value="custom">Taux Personnalisé</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="pubCustomRateGroup" style="display: none;">
+                        <label for="pubSimCustomRate">Taux d'intérêt annuel (%)</label>
+                        <input type="number" id="pubSimCustomRate" class="form-control" value="15" min="1" max="40" step="0.5" oninput="updatePublicSimulation()">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pubSimInsurance">Assurance &amp; Frais de dossier annexes (% du montant)</label>
+                        <input type="number" id="pubSimInsurance" class="form-control" value="2.5" min="0" max="10" step="0.5" oninput="updatePublicSimulation()">
+                        <span class="field-hint">Moyenne observée en Côte d'Ivoire : 2% à 3.5%</span>
+                    </div>
+
+                    <div class="sim-quick-presets">
+                        <span class="preset-title">Montants et projets fréquents :</span>
+                        <div class="preset-buttons">
+                            <button class="btn btn-sm btn-secondary" onclick="loadPublicSimPreset(500000, 6, 'micro_credit_express')">Fonds de Roulement (500K - 6m)</button>
+                            <button class="btn btn-sm btn-secondary" onclick="loadPublicSimPreset(2500000, 18, 'microfinance_standard')">Achat Équipement (2.5M - 18m)</button>
+                            <button class="btn btn-sm btn-secondary" onclick="loadPublicSimPreset(10000000, 36, 'banque_commerciale')">Projet PME (10M - 36m)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulator Results -->
+                <div class="card panel-card results-panel">
+                    <h3 class="card-title">Résultats Estimés</h3>
+
+                    <div class="result-highlight-box">
+                        <div class="result-highlight-label">Mensualité Estimée</div>
+                        <div class="result-highlight-value" id="pubResMonthlyPayment">0 FCFA</div>
+                        <div class="result-highlight-sub">Capital + Intérêts mensuels</div>
+                    </div>
+
+                    <div class="results-table-summary">
+                        <div class="res-row">
+                            <span class="res-label">Montant Emprunté :</span>
+                            <span class="res-val" id="pubResPrincipal">0 FCFA</span>
+                        </div>
+                        <div class="res-row">
+                            <span class="res-label">Total des Intérêts :</span>
+                            <span class="res-val" id="pubResTotalInterest">0 FCFA</span>
+                        </div>
+                        <div class="res-row">
+                            <span class="res-label">Frais Annexes &amp; Assurance :</span>
+                            <span class="res-val" id="pubResFees">0 FCFA</span>
+                        </div>
+                        <div class="res-row total-row">
+                            <span class="res-label">Coût Global Réel du Crédit :</span>
+                            <span class="res-val" id="pubResTotalCost">0 FCFA</span>
+                        </div>
+                    </div>
+
+                    <div class="viability-box mb-3">
+                        <div class="viability-header">
+                            <span class="viability-indicator"></span>
+                            <strong>Passez à l'étape suivante</strong>
+                        </div>
+                        <p class="viability-text">
+                            Pour transformer cette simulation en dossier officiel accepté par les banques partenaires, créez votre compte afin de calculer votre capacité d'emprunt exacte sans fiche de paie.
+                        </p>
+                    </div>
+
+                    <button class="btn btn-primary btn-full" onclick="openClientAuthModal('signup')">
+                        Créer mon Compte &amp; Enregistrer cette Simulation
+                    </button>
+                </div>
+            </div>
+
+            <!-- PUBLIC PROFILE ONBOARDING CHOICES -->
+            <div class="section-heading mt-4">
+                <h2 class="section-title">Deux Parcours Sur-Mesure Selon Votre Activité</h2>
+                <p class="section-subtitle">Chaque portail client dispose d'outils et de grilles d'audit adaptés aux réalités du terrain en Côte d'Ivoire.</p>
+            </div>
+
+            <div class="profile-selector-grid">
+                <!-- Profile Card 1 -->
+                <div class="profile-card" onclick="openClientAuthModal('signup', 'entrepreneur')">
+                    <div class="profile-card-header">
+                        <div class="profile-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"></path><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                        </div>
+                        <span class="profile-badge">SECTEUR INFORMEL &amp; PME</span>
+                    </div>
+                    <h3 class="profile-card-title">Entrepreneur / Commerçant</h3>
+                    <p class="profile-card-desc">
+                        Vendeurs de marché, gérants de boutique, artisans, transporteurs (Gbaka, Wôrô-wôrô, VTC), prestataires sans bulletin de paie formel.
+                    </p>
+                    <ul class="profile-card-features">
+                        <li>Carnet de caisse quotidien pour prouver vos recettes</li>
+                        <li>Calcul de votre marge nette et cash-flow disponible</li>
+                        <li>Valorisation des garanties alternatives (tontines, cautions, stocks)</li>
+                    </ul>
+                    <div class="profile-card-action">
+                        <button class="btn btn-outline-full">Créer mon Portail Entrepreneur</button>
+                    </div>
+                </div>
+
+                <!-- Profile Card 2 -->
+                <div class="profile-card" onclick="openClientAuthModal('signup', 'salarie')">
+                    <div class="profile-card-header">
+                        <div class="profile-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        </div>
+                        <span class="profile-badge">SECTEUR FORMEL &amp; ÉTAT</span>
+                    </div>
+                    <h3 class="profile-card-title">Salarié / Fonctionnaire</h3>
+                    <p class="profile-card-desc">
+                        Employés du secteur privé (CDI/CDD), fonctionnaires et agents de l'État disposant d'un bulletin de salaire ou état d'émargement.
+                    </p>
+                    <ul class="profile-card-features">
+                        <li>Calcul automatique de la quotité cessible (règle des 33%)</li>
+                        <li>Optimisation de la domiciliation bancaire et ancienneté</li>
+                        <li>Pré-qualification immédiate pour prêts consommation et habitat</li>
+                    </ul>
+                    <div class="profile-card-action">
+                        <button class="btn btn-outline-full">Créer mon Portail Salarié</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================================================= -->
+        <!-- VIEW 2: CLIENT PRIVATE PORTAL (AUTHENTICATED) -->
+        <!-- ========================================================================= -->
+        <section id="viewClientPortal" class="view-section">
+            
+            <!-- TAB 1: CLIENT DASHBOARD -->
+            <div id="tab-client-dashboard" class="content-tab active">
+                <div class="hero-banner">
+                    <div class="hero-text">
+                        <div class="hero-pill" id="portalCategoryPill">ESPACE CLIENT &bull; ENTREPRENEUR INFORMEL</div>
+                        <h1 class="hero-title" id="portalWelcomeTitle">Bienvenue sur votre Portail Crédit Pro</h1>
+                        <p class="hero-desc" id="portalWelcomeDesc">
+                            Consultez vos indicateurs de solvabilité, suivez vos entrées quotidiennes dans le carnet de caisse et préparez votre soumission bancaire.
+                        </p>
+                    </div>
+                    <div class="hero-cta">
+                        <button class="btn btn-primary" onclick="showClientTab('tab-client-cashbook')">Ouvrir le Carnet de Caisse</button>
+                        <button class="btn btn-secondary" onclick="showClientTab('tab-client-scoring')">Vérifier mon Score de Crédit</button>
+                    </div>
+                </div>
+
+                <!-- KEY METRICS OVERVIEW -->
+                <div class="stats-overview-grid">
+                    <div class="stat-card">
+                        <div class="stat-meta">Capacité Mensuelle Estimée</div>
+                        <div class="stat-value" id="dashRepayCapacity">0 FCFA</div>
+                        <div class="stat-note">Basé sur vos flux nets enregistrés</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-meta">Score de Crédibilité Actuel</div>
+                        <div class="stat-value" id="dashScoreValue">-- / 100</div>
+                        <div class="stat-note" id="dashScoreStatus">Non évalué</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-meta">Prêt Recommandé Suggéré</div>
+                        <div class="stat-value" id="dashMaxLoan">0 FCFA</div>
+                        <div class="stat-note">Sur durée indicative de 24 mois</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-meta">Statut de Votre Dossier</div>
+                        <div class="stat-value" id="dashDossierStatus">En préparation</div>
+                        <div class="stat-note">Prêt à transmettre aux banques</div>
+                    </div>
+                </div>
+
+                <!-- Quick Action Cards in Portal -->
+                <div class="grid-two-columns mt-4">
+                    <div class="card panel-card">
+                        <h3 class="card-title">Actions Rapides</h3>
+                        <p class="text-muted mb-3">Accédez directement aux étapes clés de votre dossier :</p>
+                        <div class="demo-buttons-list">
+                            <button class="btn btn-secondary btn-full mb-2" onclick="showClientTab('tab-client-cashbook')">
+                                Enregistrer les recettes du jour dans le Carnet
+                            </button>
+                            <button class="btn btn-secondary btn-full mb-2" onclick="showClientTab('tab-client-simulator')">
+                                Ajuster la simulation de mon prêt
+                            </button>
+                            <button class="btn btn-secondary btn-full mb-2" onclick="showClientTab('tab-client-education')">
+                                Passer le Quiz d'évaluation financière
+                            </button>
+                            <button class="btn btn-primary btn-full" onclick="showClientTab('tab-client-submission')">
+                                Finaliser et Exporter ma Fiche Banque
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card panel-card">
+                        <h3 class="card-title">État de Votre Profil</h3>
+                        <div class="results-table-summary">
+                            <div class="res-row">
+                                <span class="res-label">Titulaire :</span>
+                                <span class="res-val" id="profileDetailName">--</span>
+                            </div>
+                            <div class="res-row">
+                                <span class="res-label">Téléphone :</span>
+                                <span class="res-val" id="profileDetailPhone">--</span>
+                            </div>
+                            <div class="res-row">
+                                <span class="res-label">Catégorie :</span>
+                                <span class="res-val" id="profileDetailCat">--</span>
+                            </div>
+                            <div class="res-row">
+                                <span class="res-label">Commune :</span>
+                                <span class="res-val" id="profileDetailCity">Abidjan</span>
+                            </div>
+                        </div>
+                        <div class="audit-note-box">
+                            <div class="audit-note-title">CONSEIL DE L'EXPERT CRÉDIT PRO</div>
+                            <p class="audit-note-text">
+                                Pour maximiser votre accord de prêt, veillez à renseigner au moins 10 transactions dans votre carnet de caisse afin de crédibiliser votre flux de trésorerie.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: CLIENT SIMULATOR -->
+            <div id="tab-client-simulator" class="content-tab">
+                <div class="section-heading">
+                    <h2 class="section-title">Simulateur Personnalisé de Prêt</h2>
+                    <p class="section-subtitle">Calculez avec exactitude vos mensualités et intégrez directement cette simulation à votre dossier.</p>
+                </div>
+
+                <div class="grid-two-columns">
+                    <div class="card panel-card">
+                        <h3 class="card-title">Paramètres de la Demande</h3>
+                        <div class="form-group">
+                            <div class="label-with-val">
+                                <label for="clientSimAmount">Montant souhaité (FCFA)</label>
+                                <span class="val-display" id="clientSimAmountDisplay">2 500 000 FCFA</span>
+                            </div>
+                            <input type="range" id="clientSimAmount" min="200000" max="30000000" step="100000" value="2500000" oninput="updateClientSimulation()">
+                            <div class="range-limits">
+                                <span>200 000 FCFA</span>
+                                <span>30 000 000 FCFA</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="label-with-val">
+                                <label for="clientSimDuration">Durée de remboursement</label>
+                                <span class="val-display" id="clientSimDurationDisplay">18 mois</span>
+                            </div>
+                            <input type="range" id="clientSimDuration" min="3" max="60" step="1" value="18" oninput="updateClientSimulation()">
+                            <div class="range-limits">
+                                <span>3 mois</span>
+                                <span>60 mois (5 ans)</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="clientSimType">Type d'Institution Cible</label>
+                            <select id="clientSimType" class="form-control" onchange="onClientRateTypeChange()">
+                                <option value="microfinance_standard" selected>Microfinance Standard (Advans, Baobab, UNACOOPEC) - 18.0% / an</option>
+                                <option value="banque_commerciale">Banque Commerciale (SGCI, BICICI, NSIA, Ecobank) - 9.5% / an</option>
+                                <option value="micro_credit_express">Microcrédit Express Court Terme - 24.0% / an</option>
+                                <option value="custom">Taux Personnalisé</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="clientCustomRateGroup" style="display: none;">
+                            <label for="clientSimCustomRate">Taux d'intérêt annuel effectif (%)</label>
+                            <input type="number" id="clientSimCustomRate" class="form-control" value="15" min="1" max="40" step="0.5" oninput="updateClientSimulation()">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="clientSimInsurance">Assurance &amp; Frais de dossier annexes (% du montant)</label>
+                            <input type="number" id="clientSimInsurance" class="form-control" value="2.5" min="0" max="10" step="0.5" oninput="updateClientSimulation()">
+                        </div>
+                    </div>
+
+                    <div class="card panel-card results-panel">
+                        <h3 class="card-title">Résultats Détaillés</h3>
+                        <div class="result-highlight-box">
+                            <div class="result-highlight-label">Mensualité Estimée</div>
+                            <div class="result-highlight-value" id="clientResMonthlyPayment">0 FCFA</div>
+                            <div class="result-highlight-sub">Capital + Intérêts mensuels</div>
+                        </div>
+
+                        <div class="results-table-summary">
+                            <div class="res-row"><span class="res-label">Montant Emprunté :</span><span class="res-val" id="clientResPrincipal">0 FCFA</span></div>
+                            <div class="res-row"><span class="res-label">Total des Intérêts :</span><span class="res-val" id="clientResTotalInterest">0 FCFA</span></div>
+                            <div class="res-row"><span class="res-label">Frais &amp; Assurance :</span><span class="res-val" id="clientResFees">0 FCFA</span></div>
+                            <div class="res-row total-row"><span class="res-label">Coût Global Réel :</span><span class="res-val" id="clientResTotalCost">0 FCFA</span></div>
+                        </div>
+
+                        <div class="viability-box mb-3" id="clientViabilityBox">
+                            <div class="viability-header">
+                                <span class="viability-indicator" id="clientViabilityIndicator"></span>
+                                <strong id="clientViabilityTitle">Analyse de Soutenabilité</strong>
+                            </div>
+                            <p class="viability-text" id="clientViabilityText">Calcul en cours...</p>
+                        </div>
+
+                        <div class="action-row">
+                            <button class="btn btn-primary" onclick="toggleClientAmortizationTable()">
+                                <span id="toggleClientAmortText">Afficher l'Échéancier</span>
+                            </button>
+                            <button class="btn btn-secondary" onclick="applySimToClientDossier()">
+                                Appliquer à ma Fiche de Dépôt
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-4" id="clientAmortizationWrapper" style="display: none;">
+                    <div class="card-header-flex">
+                        <h3 class="card-title">Échéancier Mensuel d'Amortissement</h3>
+                        <button class="btn btn-sm btn-secondary" onclick="exportAmortizationCSV()">Télécharger l'Échéancier (CSV)</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table" id="clientAmortizationTable">
+                            <thead>
+                                <tr>
+                                    <th>N° Mois</th>
+                                    <th>Mensualité</th>
+                                    <th>Part Capital</th>
+                                    <th>Part Intérêts</th>
+                                    <th>Capital Restant Dû</th>
+                                </tr>
+                            </thead>
+                            <tbody id="clientAmortizationTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: CLIENT CASHBOOK -->
+            <div id="tab-client-cashbook" class="content-tab">
+                <div class="section-heading">
+                    <h2 class="section-title">Carnet de Caisse &amp; Budget Informel</h2>
+                    <p class="section-subtitle">
+                        Enregistrez vos flux quotidiens (ventes, achats stock, loyers) pour générer automatiquement vos états financiers certifiés.
+                    </p>
+                </div>
+
+                <div class="cashbook-summary-grid">
+                    <div class="stat-card">
+                        <div class="stat-meta">Total Recettes / Entrées</div>
+                        <div class="stat-value text-success" id="cbTotalIncome">0 FCFA</div>
+                        <div class="stat-note" id="cbIncomeCount">0 opération(s)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-meta">Total Charges / Dépenses</div>
+                        <div class="stat-value text-danger" id="cbTotalExpense">0 FCFA</div>
+                        <div class="stat-note" id="cbExpenseCount">0 opération(s)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-meta">Bénéfice Net Disponible</div>
+                        <div class="stat-value" id="cbNetProfit">0 FCFA</div>
+                        <div class="stat-note">Solde de trésorerie net</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-meta">Capacité de Remboursement (33%)</div>
+                        <div class="stat-value" id="cbCreditCapacity">0 FCFA</div>
+                        <div class="stat-note">Mensualité maximale conseillée</div>
+                    </div>
+                </div>
+
+                <div class="grid-two-columns mt-4">
+                    <div class="card panel-card">
+                        <h3 class="card-title">Enregistrer une Opération</h3>
+                        <form id="formAddTransaction" onsubmit="handleAddTransaction(event)">
+                            <div class="form-group">
+                                <label for="txType">Type d'Opération</label>
+                                <select id="txType" class="form-control" onchange="updateCategoryOptions()">
+                                    <option value="income">Entrée / Recette / Vente (+)</option>
+                                    <option value="expense">Sortie / Dépense / Achat (-)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="txDescription">Description ou Désignation</label>
+                                <input type="text" id="txDescription" class="form-control" placeholder="Ex: Vente pagnes marché Adjamé, Loyer magasin..." required>
+                            </div>
+
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="txAmount">Montant (FCFA)</label>
+                                    <input type="number" id="txAmount" class="form-control" placeholder="50000" min="100" step="100" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="txCategory">Catégorie</label>
+                                    <select id="txCategory" class="form-control"></select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="txDate">Date de l'Opération</label>
+                                <input type="date" id="txDate" class="form-control" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-full">Ajouter au Carnet de Caisse</button>
+                        </form>
+                    </div>
+
+                    <div class="card panel-card">
+                        <h3 class="card-title">Exemples Réalistes &amp; Audit</h3>
+                        <p class="text-muted mb-3">Chargez un jeu de données ivoirien pour tester la reconstitution comptable :</p>
+                        <div class="demo-buttons-list">
+                            <button class="btn btn-secondary btn-full mb-2" onclick="loadDemoCashbook('commercant_treichville')">
+                                Charger Profil : Commerçante Treichville / Adjamé
+                            </button>
+                            <button class="btn btn-secondary btn-full mb-2" onclick="loadDemoCashbook('artisan_yopougon')">
+                                Charger Profil : Artisan Menuisier Yopougon
+                            </button>
+                            <button class="btn btn-secondary btn-full mb-2" onclick="loadDemoCashbook('fonctionnaire_cocody')">
+                                Charger Profil : Fonctionnaire Éducation Cocody
+                            </button>
+                            <button class="btn btn-outline-full text-danger" onclick="clearCashbook()">
+                                Réinitialiser le Carnet de Caisse
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-header-flex">
+                        <h3 class="card-title">Journal Quotidien des Flux</h3>
+                        <select id="txFilterCategory" class="form-control form-control-sm" style="max-width:200px;" onchange="renderTransactions()">
+                            <option value="all">Toutes les opérations</option>
+                            <option value="income">Entrées uniquement</option>
+                            <option value="expense">Sorties uniquement</option>
+                        </select>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table" id="transactionsTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Désignation</th>
+                                    <th>Catégorie</th>
+                                    <th>Type</th>
+                                    <th>Montant (FCFA)</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: CLIENT SCORING -->
+            <div id="tab-client-scoring" class="content-tab">
+                <div class="section-heading">
+                    <h2 class="section-title">Analyseur de Dossier &amp; Score de Crédibilité</h2>
+                    <p class="section-subtitle">Algorithme d'évaluation basé sur les grilles d'analyse des institutions financières ivoiriennes.</p>
+                </div>
+
+                <div class="grid-two-columns">
+                    <div class="card panel-card">
+                        <h3 class="card-title">Critères d'Évaluation de Votre Profil</h3>
+                        <form id="formScoring" onchange="calculateScore()">
+                            <div class="form-group">
+                                <label for="scSeniority">Ancienneté dans l'activité ou poste actuel</label>
+                                <select id="scSeniority" class="form-control">
+                                    <option value="4">Moins de 6 mois (Démarrage récent)</option>
+                                    <option value="10">6 mois à 2 ans (Activité en développement)</option>
+                                    <option value="18" selected>2 ans à 5 ans (Activité bien établie)</option>
+                                    <option value="25">Plus de 5 ans (Excellente maturité)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="scBanking">Historique Bancaire &amp; Flux Mobile Money</label>
+                                <select id="scBanking" class="form-control">
+                                    <option value="5">Aucun compte bancaire ni relevé Mobile Money</option>
+                                    <option value="12">Utilisation intensive de Wave / Orange Money sans compte bancaire</option>
+                                    <option value="18" selected>Compte bancaire actif ou compte de microfinance avec mouvements réguliers</option>
+                                    <option value="25">Compte bancaire avec domiciliation des revenus + relevés de caisse tenus</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="scGuarantee">Garanties Disponibles &amp; Cautions</label>
+                                <select id="scGuarantee" class="form-control">
+                                    <option value="4">Aucune garantie matérielle ni caution</option>
+                                    <option value="10">Participation à une tontine active ou caution morale familiale</option>
+                                    <option value="16" selected>Garantie sur équipement / stock commercial ou caution solidaire salariée</option>
+                                    <option value="25">Garantie matérielle solide (véhicule, titre de propriété, nantissement bancaire)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="scSavings">Épargne Disponible / Apport Personnel</label>
+                                <select id="scSavings" class="form-control">
+                                    <option value="3">Moins de 5% du montant du prêt demandé</option>
+                                    <option value="10" selected>10% à 20% d'apport personnel disponible</option>
+                                    <option value="18">20% à 35% d'apport personnel</option>
+                                    <option value="25">Plus de 35% d'apport personnel / réserve de sécurité</option>
+                                </select>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="card panel-card score-panel">
+                        <h3 class="card-title">Indice de Solvabilité</h3>
+                        <div class="score-gauge-container">
+                            <div class="score-circle-outer">
+                                <div class="score-circle-inner">
+                                    <div class="score-number" id="scoreValueDisplay">72</div>
+                                    <div class="score-total">/ 100</div>
+                                </div>
+                            </div>
+                            <div class="score-badge-wrapper">
+                                <span class="score-verdict-badge badge-strong" id="scoreVerdictBadge">DOSSIER FORT</span>
+                            </div>
+                        </div>
+
+                        <div class="score-breakdown-list">
+                            <div class="breakdown-item">
+                                <span class="b-label">Capacité de Remboursement :</span>
+                                <div class="progress-bar-bg"><div class="progress-bar-fill" id="barCapacity" style="width: 80%;"></div></div>
+                                <span class="b-val" id="valCapacity">20/25</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="b-label">Ancienneté &amp; Régularité :</span>
+                                <div class="progress-bar-bg"><div class="progress-bar-fill" id="barSeniority" style="width: 72%;"></div></div>
+                                <span class="b-val" id="valSeniority">18/25</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="b-label">Garanties &amp; Cautions :</span>
+                                <div class="progress-bar-bg"><div class="progress-bar-fill" id="barGuarantee" style="width: 64%;"></div></div>
+                                <span class="b-val" id="valGuarantee">16/25</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="b-label">Apport &amp; Épargne Mobilisable :</span>
+                                <div class="progress-bar-bg"><div class="progress-bar-fill" id="barSavings" style="width: 72%;"></div></div>
+                                <span class="b-val" id="valSavings">18/25</span>
+                            </div>
+                        </div>
+
+                        <div class="recommendations-box">
+                            <div class="rec-title">PLAN D'ACTION CONSEILLÉ :</div>
+                            <ul class="rec-list" id="recommendationsList"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: CLIENT EDUCATION -->
+            <div id="tab-client-education" class="content-tab">
+                <div class="section-heading">
+                    <h2 class="section-title">Éducation Financière &amp; Guide Pratique</h2>
+                    <p class="section-subtitle">Démystifiez les banques et microfinances, comprenez les taux et testez vos connaissances.</p>
+                </div>
+
+                <div class="education-grid">
+                    <div class="edu-card">
+                        <div class="edu-card-num">GUIDE 01</div>
+                        <h3 class="edu-card-title">Banque Classique ou Microfinance ?</h3>
+                        <p class="edu-card-text">
+                            Les banques (SGCI, BICICI, Ecobank) demandent souvent des fiches de paie ou bilans certifiés avec des taux de 8% à 12%. 
+                            Les microfinances (Advans, Baobab, FIN'Elle, UNACOOPEC) acceptent les revenus informels et les carnets de caisse de terrain avec des taux de 15% à 24%.
+                        </p>
+                    </div>
+                    <div class="edu-card">
+                        <div class="edu-card-num">GUIDE 02</div>
+                        <h3 class="edu-card-title">La Règle d'Or des 33% (Quotité Cessible)</h3>
+                        <p class="edu-card-text">
+                            Une institution financière ne vous autorisera jamais à rembourser plus du tiers de vos revenus nets par mois. 
+                            Si vous gagnez 300 000 FCFA net, votre mensualité maximale ne doit pas dépasser 100 000 FCFA pour préserver votre niveau de vie.
+                        </p>
+                    </div>
+                    <div class="edu-card">
+                        <div class="edu-card-num">GUIDE 03</div>
+                        <h3 class="edu-card-title">Quelles Garanties sans Titre Foncier ?</h3>
+                        <p class="edu-card-text">
+                            En Côte d'Ivoire, vous pouvez utiliser : le nantissement de stock, la caution solidaire d'un proche salarié, 
+                            la carte grise d'un véhicule, ou la preuve de participation assidue à une tontine reconnue.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card mt-4 panel-card">
+                    <div class="quiz-header">
+                        <div>
+                            <h3 class="card-title">Quiz d'Évaluation Financière</h3>
+                            <p class="text-muted">Testez votre niveau de préparation avant votre entretien bancaire.</p>
+                        </div>
+                        <div class="quiz-score-badge" id="quizScoreBadge">Score : 0 / 4</div>
+                    </div>
+                    <div class="quiz-container" id="quizContainer"></div>
+                    <div class="quiz-actions mt-3">
+                        <button class="btn btn-primary" onclick="checkQuizAnswers()">Valider mes Réponses</button>
+                        <button class="btn btn-secondary" onclick="resetQuiz()">Recommencer</button>
+                    </div>
+                </div>
+
+                <div class="card mt-4">
+                    <h3 class="card-title mb-3">Glossaire Bancaire Pratique</h3>
+                    <div class="glossary-grid">
+                        <div class="glossary-item"><strong class="g-term">TEG (Taux Effectif Global)</strong><p class="g-def">Le coût total réel du prêt incluant le taux d'intérêt, les frais de dossier, l'assurance et les garanties.</p></div>
+                        <div class="glossary-item"><strong class="g-term">Différé d'Amortissement</strong><p class="g-def">Période initiale pendant laquelle vous ne remboursez que les intérêts sans toucher au capital.</p></div>
+                        <div class="glossary-item"><strong class="g-term">Caution Solidaire</strong><p class="g-def">Une tierce personne qui s'engage juridiquement à rembourser le crédit à votre place en cas d'impayé.</p></div>
+                        <div class="glossary-item"><strong class="g-term">Fonds de Roulement</strong><p class="g-def">L'argent liquide nécessaire au quotidien pour acheter les stocks et payer les charges avant d'encaisser les ventes.</p></div>
+                        <div class="glossary-item"><strong class="g-term">Bancarisation</strong><p class="g-def">L'ouverture et l'utilisation régulière d'un compte bancaire ou de microfinance attestant de votre sérieux.</p></div>
+                        <div class="glossary-item"><strong class="g-term">Tontine Structurée</strong><p class="g-def">Épargne collective rotative servant d'indicateur d'engagement pour les analystes crédit.</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 6: CLIENT SUBMISSION -->
+            <div id="tab-client-submission" class="content-tab">
+                <div class="section-heading">
+                    <h2 class="section-title">Soumission de Candidature &amp; Fiche Banque</h2>
+                    <p class="section-subtitle">
+                        Finalisez votre demande, réglez vos frais d'instruction par Mobile Money et téléchargez votre fiche de solvabilité standardisée.
+                    </p>
+                </div>
+
+                <div class="grid-two-columns">
+                    <div class="card panel-card">
+                        <h3 class="card-title">Dépôt Officiel de Candidature</h3>
+                        <form id="formSubmitDossier" onsubmit="handleDossierSubmission(event)">
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="subNom">Nom &amp; Prénoms</label>
+                                    <input type="text" id="subNom" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="subPhone">Numéro de Téléphone</label>
+                                    <input type="tel" id="subPhone" class="form-control" required>
+                                </div>
+                            </div>
+
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="subCity">Commune / Ville</label>
+                                    <select id="subCity" class="form-control" required>
+                                        <option value="Abidjan - Cocody">Abidjan - Cocody</option>
+                                        <option value="Abidjan - Yopougon">Abidjan - Yopougon</option>
+                                        <option value="Abidjan - Treichville">Abidjan - Treichville</option>
+                                        <option value="Abidjan - Adjamé">Abidjan - Adjamé</option>
+                                        <option value="Abidjan - Koumassi">Abidjan - Koumassi</option>
+                                        <option value="Abidjan - Plateau">Abidjan - Plateau</option>
+                                        <option value="Bouaké">Bouaké</option>
+                                        <option value="San-Pédro">San-Pédro</option>
+                                        <option value="Korhogo">Korhogo</option>
+                                        <option value="Daloa">Daloa</option>
+                                        <option value="Autre commune">Autre commune</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="subActivity">Activité ou Profession Précise</label>
+                                    <input type="text" id="subActivity" class="form-control" required>
+                                </div>
+                            </div>
+
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="subRequestedAmount">Montant Sollicité (FCFA)</label>
+                                    <input type="number" id="subRequestedAmount" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="subTargetDuration">Durée Souhaitée (Mois)</label>
+                                    <input type="number" id="subTargetDuration" class="form-control" min="3" max="60" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="subPartner">Institution Cible Préférée</label>
+                                <select id="subPartner" class="form-control">
+                                    <option value="ADVANS CI">ADVANS Côte d'Ivoire (Microfinance)</option>
+                                    <option value="BAOBAB CI">BAOBAB Côte d'Ivoire (Microfinance)</option>
+                                    <option value="FIN'ELLE">FIN'ELLE (Finance Inclusive &amp; Femmes)</option>
+                                    <option value="UNACOOPEC-CI">UNACOOPEC-CI (Microfinance Mutualiste)</option>
+                                    <option value="SGCI">Société Générale Côte d'Ivoire (Banque)</option>
+                                    <option value="BICICI">BICICI (Banque)</option>
+                                    <option value="NSIA BANQUE">NSIA Banque Côte d'Ivoire</option>
+                                    <option value="ECOBANK CI">Ecobank Côte d'Ivoire</option>
+                                    <option value="NON_DEFINI">Recommandation Optimale Crédit Pro</option>
+                                </select>
+                            </div>
+
+                            <div class="payment-box">
+                                <div class="payment-header">
+                                    <span>Frais d'Instruction &amp; Audit de Dossier :</span>
+                                    <strong class="fee-amount" id="subFeeAmount">10 000 FCFA</strong>
+                                </div>
+                                <p class="fee-desc">Audit complet du carnet de caisse, attestation de solvabilité et transmission directe aux agences partenaires.</p>
+                                
+                                <label class="mt-2 block">Mode de règlement Mobile Money :</label>
+                                <div class="momo-selector-grid">
+                                    <label class="momo-option active"><input type="radio" name="momoMethod" value="Wave" checked><span class="momo-name">Wave CI</span></label>
+                                    <label class="momo-option"><input type="radio" name="momoMethod" value="Orange Money"><span class="momo-name">Orange Money</span></label>
+                                    <label class="momo-option"><input type="radio" name="momoMethod" value="MTN MoMo"><span class="momo-name">MTN MoMo</span></label>
+                                    <label class="momo-option"><input type="radio" name="momoMethod" value="Moov Money"><span class="momo-name">Moov Money</span></label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-full mt-3">
+                                Valider la Demande &amp; Débiter par Mobile Money
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="card panel-card">
+                        <h3 class="card-title">Fiche Synthétique de Solvabilité</h3>
+                        <p class="text-muted mb-3">Aperçu du document officiel transmis aux comités d'engagement bancaires :</p>
+
+                        <div class="dossier-preview-document" id="dossierPreviewBox">
+                            <div class="doc-header">
+                                <div class="doc-brand">CRÉDIT PRO &bull; DOSSIER DE CANDIDATURE N° <span id="docRef">CP-2026-0842</span></div>
+                                <div class="doc-tag" id="docCategoryTag">PROFIL ENTREPRENEUR INFORMEL</div>
+                            </div>
+                            <div class="doc-body">
+                                <div class="doc-row"><span>Demandeur :</span><strong id="docApplicantName">--</strong></div>
+                                <div class="doc-row"><span>Activité &amp; Ville :</span><strong id="docApplicantActivity">--</strong></div>
+                                <div class="doc-row"><span>Montant Sollicité :</span><strong id="docAmount">2 500 000 FCFA</strong></div>
+                                <div class="doc-row"><span>Chiffre d'Affaires Mensuel :</span><strong id="docMonthlyRevenue">0 FCFA</strong></div>
+                                <div class="doc-row"><span>Capacité de Remboursement :</span><strong id="docRepayCapacity">0 FCFA</strong></div>
+                                <div class="doc-row"><span>Score de Solvabilité :</span><strong id="docScoreVal">72 / 100 (FORT)</strong></div>
+                                <div class="doc-row"><span>Frais d'Instruction :</span><span class="badge-status-unpaid" id="docPaymentStatus">En attente</span></div>
+                            </div>
+                            <div class="doc-footer">
+                                <em>Généré par la plateforme CRÉDIT PRO - Normes Prudentielles UEMOA.</em>
+                            </div>
+                        </div>
+
+                        <div class="action-row mt-3">
+                            <button class="btn btn-primary" onclick="printDossier()">Imprimer / Exporter en Fiche PDF</button>
+                            <button class="btn btn-secondary" onclick="shareDossierLink()">Copier le Lien Partenaire</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================================================= -->
+        <!-- VIEW 3: ADMIN PRIVATE DASHBOARD (SECURE AUTH REQUIRED) -->
+        <!-- ========================================================================= -->
+        <section id="viewAdminPortal" class="view-section">
+            <div class="admin-topbar">
+                <div>
+                    <h1 class="hero-title">Tableau de Bord Administrateur &amp; Partenariats</h1>
+                    <p class="hero-desc">Supervision des dossiers, contrôle des encaissements de frais Mobile Money et suivi des commissions d'apporteur d'affaires.</p>
+                </div>
+                <div class="admin-actions">
+                    <button class="btn btn-sm btn-secondary" onclick="generateRandomMockLead()">Générer un Dossier Test</button>
+                    <button class="btn btn-sm btn-primary" onclick="exportLeadsCSV()">Exporter Pipeline Partenaires (CSV)</button>
+                </div>
+            </div>
+
+            <!-- Admin KPIs -->
+            <div class="stats-overview-grid">
+                <div class="stat-card">
+                    <div class="stat-meta">Total Dossiers Reçus</div>
+                    <div class="stat-value" id="admTotalDossiers">0</div>
+                    <div class="stat-note">Pipeline global actif</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-meta">Volume Total Demandé</div>
+                    <div class="stat-value" id="admTotalVolume">0 FCFA</div>
+                    <div class="stat-note">Encours potentiel</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-meta">Frais de Dossier Encaissés</div>
+                    <div class="stat-value text-success" id="admTotalFeesCollected">0 FCFA</div>
+                    <div class="stat-note">Monétisation directe</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-meta">Commissions Partenaires (2%)</div>
+                    <div class="stat-value" id="admTotalCommissions">0 FCFA</div>
+                    <div class="stat-note">Apporteur d'affaires banques</div>
+                </div>
+            </div>
+
+            <!-- Pipeline Management Table -->
+            <div class="card mt-4">
+                <div class="card-header-flex">
+                    <h3 class="card-title">Registre des Candidatures &amp; Transmission Banques</h3>
+                    <select id="admFilterStatus" class="form-control form-control-sm" style="max-width: 220px;" onchange="renderAdminLeads()">
+                        <option value="all">Tous les statuts</option>
+                        <option value="En étude">En étude</option>
+                        <option value="Pré-qualifié">Pré-qualifié</option>
+                        <option value="Transmis aux partenaires">Transmis aux partenaires</option>
+                        <option value="Validé & Financé">Validé &amp; Financé</option>
+                        <option value="Rejeté">Rejeté</option>
+                    </select>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table" id="adminLeadsTable">
+                        <thead>
+                            <tr>
+                                <th>Réf.</th>
+                                <th>Client / Contact</th>
+                                <th>Catégorie</th>
+                                <th>Montant</th>
+                                <th>Score</th>
+                                <th>Institution Cible</th>
+                                <th>Frais</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminLeadsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================================================= -->
+    <!-- MODALS SECTION -->
+    <!-- ========================================================================= -->
+
+    <!-- Modal: Client Authentication (Signup / Login) -->
+    <div class="modal-backdrop" id="modalClientAuth">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 class="modal-title" id="authModalTitle">Créer votre Compte Client</h3>
+                <button class="modal-close-btn" onclick="closeModal('modalClientAuth')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Auth Toggle Tabs -->
+                <div class="auth-toggle-tabs">
+                    <button class="auth-tab-btn active" id="btnAuthTabSignup" onclick="setAuthMode('signup')">Inscription</button>
+                    <button class="auth-tab-btn" id="btnAuthTabLogin" onclick="setAuthMode('login')">Connexion</button>
+                </div>
+
+                <form id="formClientAuth" onsubmit="handleClientAuth(event)">
+                    <!-- Profile Type Selection (Crucial Requirement) -->
+                    <div class="form-group" id="groupProfileSelection">
+                        <label>Choisissez votre Profil Professionnel :</label>
+                        <div class="auth-profile-select-grid">
+                            <label class="auth-profile-option active" id="authOptEntrepreneur" onclick="selectAuthProfile('entrepreneur')">
+                                <input type="radio" name="authCategory" value="entrepreneur" checked>
+                                <strong>Entrepreneur / Commerçant</strong>
+                                <span>Informel, Artisans, Boutiques, PME</span>
+                            </label>
+                            <label class="auth-profile-option" id="authOptSalarie" onclick="selectAuthProfile('salarie')">
+                                <input type="radio" name="authCategory" value="salarie">
+                                <strong>Salarié / Fonctionnaire</strong>
+                                <span>Secteur privé formel &amp; État</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="groupFullName">
+                        <label for="authName">Nom &amp; Prénoms</label>
+                        <input type="text" id="authName" class="form-control" placeholder="Ex: Kouamé Jean-Marc">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="authPhone">Numéro de Téléphone (ou Email)</label>
+                        <input type="text" id="authPhone" class="form-control" placeholder="+225 07 00 00 00 00" required>
+                    </div>
+
+                    <div class="form-group" id="groupCity">
+                        <label for="authCity">Commune / Ville de Résidence</label>
+                        <select id="authCity" class="form-control">
+                            <option value="Abidjan - Treichville">Abidjan - Treichville</option>
+                            <option value="Abidjan - Cocody">Abidjan - Cocody</option>
+                            <option value="Abidjan - Yopougon">Abidjan - Yopougon</option>
+                            <option value="Abidjan - Adjamé">Abidjan - Adjamé</option>
+                            <option value="Abidjan - Koumassi">Abidjan - Koumassi</option>
+                            <option value="Abidjan - Plateau">Abidjan - Plateau</option>
+                            <option value="Bouaké">Bouaké</option>
+                            <option value="San-Pédro">San-Pédro</option>
+                            <option value="Autre ville">Autre ville</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="authPassword">Mot de passe</label>
+                        <input type="password" id="authPassword" class="form-control" placeholder="Entrez votre mot de passe" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full mt-3" id="btnSubmitAuth">
+                        Créer mon Compte &amp; Accéder à mon Espace
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Admin Authentication (Private & Secured) -->
+    <div class="modal-backdrop" id="modalAdminAuth">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 class="modal-title">Espace Administrateur Privé</h3>
+                <button class="modal-close-btn" onclick="closeModal('modalAdminAuth')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="audit-note-box mb-3">
+                    <div class="audit-note-title">ACCÈS SÉCURISÉ &bull; DIRECTION CRÉDIT PRO</div>
+                    <p class="audit-note-text">
+                        Cet espace est strictement réservé aux gestionnaires de la plateforme et aux auditeurs de crédit.
+                    </p>
+                </div>
+
+                <form id="formAdminAuth" onsubmit="handleAdminAuth(event)">
+                    <div class="form-group">
+                        <label for="adminEmail">Identifiant Administrateur</label>
+                        <input type="text" id="adminEmail" class="form-control" value="admin@creditpro.ci" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminPassword">Mot de passe Administrateur</label>
+                        <input type="password" id="adminPassword" class="form-control" value="Admin2026!" required>
+                    </div>
+
+                    <div class="credentials-badge-note">
+                        <strong>Identifiants de démonstration :</strong><br>
+                        Identifiant : <code>admin@creditpro.ci</code><br>
+                        Mot de passe : <code>Admin2026!</code>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full mt-3">
+                        Déverrouiller le Tableau de Bord Administrateur
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Mobile Money Payment Simulation -->
+    <div class="modal-backdrop" id="modalMomoPayment">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 class="modal-title">Paiement Sécurisé Mobile Money</h3>
+                <button class="modal-close-btn" onclick="closeModal('modalMomoPayment')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="momo-payment-summary">
+                    <div class="momo-brand-tag" id="momoProviderName">Wave Côte d'Ivoire</div>
+                    <div class="momo-cost" id="momoPaymentCost">10 000 FCFA</div>
+                    <p class="text-muted">Frais d'instruction pour : <strong id="momoClientTarget">Jean-Marc Kouamé</strong></p>
+                </div>
+
+                <div class="form-group mt-3">
+                    <label for="momoPhoneInput">Numéro Mobile Money débité</label>
+                    <input type="tel" id="momoPhoneInput" class="form-control" value="+225 07 88 99 00 11">
+                </div>
+
+                <div class="momo-security-notice">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    Une invite de confirmation USSD / Notification Push sera envoyée sur votre téléphone.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('modalMomoPayment')">Annuler</button>
+                <button class="btn btn-primary" onclick="confirmMomoPayment()">Confirmer le Débit (Simulation)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Lead Audit Details (Admin) -->
+    <div class="modal-backdrop" id="modalLeadAudit">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-header">
+                <h3 class="modal-title">Audit Détaillé du Candidat <span id="auditLeadRef">#CP-000</span></h3>
+                <button class="modal-close-btn" onclick="closeModal('modalLeadAudit')">&times;</button>
+            </div>
+            <div class="modal-body" id="modalLeadAuditContent"></div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('modalLeadAudit')">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>
